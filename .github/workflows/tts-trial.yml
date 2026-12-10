@@ -1,0 +1,44 @@
+name: TTS trial (EdgeTTS, artifact only)
+
+# Trial only: manual trigger, generates one MP3 and uploads it as an
+# artifact. No git push, no commit, no release, no repo file changes.
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: EdgeTTS voice
+        required: false
+        default: ja-JP-NanamiNeural
+      text_file:
+        description: Script text file in the repo
+        required: false
+        default: script/trial.txt
+
+permissions:
+  contents: read
+
+jobs:
+  tts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install edge-tts
+        run: pip install edge-tts
+      - name: Generate audio
+        run: |
+          mkdir -p out
+          edge-tts --voice "${{ inputs.voice }}" --file "${{ inputs.text_file }}" --write-media out/trial.mp3
+          ls -lh out/
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 out/trial.mp3 || true
+      - name: Upload artifact (1 day only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: tts-trial
+          path: out/trial.mp3
+          retention-days: 1
