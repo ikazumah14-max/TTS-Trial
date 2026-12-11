@@ -1,1 +1,1 @@
-diag minus one, plus one, dots, plus one
+diagonal minus one, plus one, dots, plus one
