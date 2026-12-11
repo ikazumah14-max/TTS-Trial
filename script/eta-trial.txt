@@ -1,0 +1,1 @@
+The commutator of J mu nu and J rho sigma equals i times eta mu rho J nu sigma, plus eta nu sigma J mu rho, minus eta nu rho J mu sigma, minus eta mu sigma J nu rho.
